@@ -1,0 +1,304 @@
+THE SIX PROMPTS — From Transcript to Decisions
+Free download pack. Copy-ready plain text: paste each prompt into any chat-based AI tool,
+or use it as a human checklist — every step in this book works without AI.
+Feed every prompt the MASKED working copy, never the raw original (Chapter 2).
+Prompt outputs are drafts, not documents: run the verify loop (Chapter 3, Step 5) and the
+Final Acceptance Checklist (Chapter 9) before anyone acts on them.
+
+========================================================================
+PROMPT 1 — CLEANUP
+========================================================================
+You are preparing a meeting transcript for a decision-record process.
+Work ONLY on the text I paste below. Follow these rules exactly:
+
+1. Remove filler words ("um", "uh", "you know"), false starts, and
+   words repeated by stutter or restart. Keep one clean version of
+   each sentence.
+2. Do NOT summarize, shorten, or condense anything. Length is not
+   noise. Every statement in the original must survive.
+3. Do NOT add punctuation to any passage in a way that changes its
+   structure. Where a stretch has no punctuation, you may segment it
+   by meaning for readability, but mark each segment break with [//]
+   so I can see where you cut.
+4. Where speech is unintelligible, write [inaudible]. Where speakers
+   overlap, write [crosstalk]. Never guess what was said under either.
+5. Keep every timestamp exactly as given.
+6. After the cleaned text, output three lists:
+   a. TOPIC BLOCKS — the transcript cut at subject changes (not
+      speaker changes), each block labeled with its topic and its
+      speakers as labeled in the original.
+   b. SUSPECT LABELS — any line whose content contradicts its speaker
+      label (for example, a line labeled as one person that refers to
+      another person's work as "mine"). Quote the line and state the
+      contradiction. Do NOT correct the label.
+   c. PROPER-NOUN VERIFICATION LIST — every name of a person, client,
+      product, vendor, and every date, exactly as transcribed, for
+      later checking. Do NOT correct spellings.
+
+[PASTE THE MASKED TRANSCRIPT HERE]
+
+========================================================================
+PROMPT 2 — EXTRACTION
+========================================================================
+You are extracting candidate decisions and candidate actions from a
+meeting transcript. I am giving you TWO versions: the ORIGINAL
+masked transcript, and a CLEANED version of it. Extract candidates
+from the cleaned version — but quote ONLY from the ORIGINAL masked
+transcript, character for character. The cleaned version's
+punctuation and [//] marks are editorial; they are never evidence.
+
+Extract generously; judge nothing yet — EXCEPT
+that the following rule governs everything you output:
+
+NO-PROMOTION RULE: No decision may be promoted to Confirmed without
+explicit agreement language in the transcript. Discussion is not a
+decision. Enthusiasm is not agreement. Silence is not consent. If
+the evidence is not in the transcript, the status stays below
+Confirmed — or the field stays Unassigned / Not specified.
+
+For each candidate DECISION, output:
+- The decision, in words as close to the transcript as possible.
+- The exact supporting quote, with its timestamp. No quote, no
+  candidate — if you cannot find the sentence, do not list the item.
+- A TENTATIVE status, one of: Confirmed / Proposed / Pending /
+  Rejected / Deferred / Unclear. (Tentative means preliminary — the
+  shaping pass assigns the formal status.) You may mark Confirmed
+  ONLY if you quote explicit agreement language in one of two
+  forms: a person with known decision authority stating the
+  decision, or the relevant decision-makers explicitly agreeing
+  ("Agreed.", "Let's do X.") — AND no later passage in the
+  transcript reverses it. A confident tone from one speaker is
+  neither form. Check to the end of the transcript before using
+  Confirmed. If a decision was agreed and later reversed, list it
+  as Rejected and quote the reversal — and the earlier agreement
+  too, since it exists.
+
+For each candidate ACTION, output:
+- The action, verb-first, one task per item, wording no sharper than
+  the transcript made it.
+- The exact source quote, with timestamp.
+- Owner: ONLY a person who volunteered or was explicitly assigned
+  in the quote. Otherwise write: Unassigned. Never infer an owner
+  from job title, seniority, or who usually does the task.
+- Due: ONLY a date or day actually stated in the quote. Otherwise
+  write: Not specified. "Soon", "this week", and "ASAP" are not
+  dates; leave them inside the quote.
+
+For each VERIFICATION ITEM — anything that is not itself a
+decision or an action: a problem reported with no owner and no
+assignment, a name that may have been misheard, a speaker label
+that contradicts its content, a factual claim somebody hedged —
+output:
+- The item, in one line, with the exact quote and its timestamp.
+- What is uncertain about it, and the verification question that
+  would settle it: who to ask, and what to ask.
+These items go to the Verification Register in the shaping pass.
+Do NOT turn a problem report into an action, and do NOT turn a
+misheard name into a decision.
+
+Do NOT extract: status reports with no open end, social talk, or
+topics raised with no proposal in them. ONE EXCEPTION: do extract
+open questions waiting on a named person or input — an answer
+awaited from legal, a figure someone is owed — even when nobody
+proposed anything. Those are Pending candidates, and dropping them
+is how they get forgotten. If a passage's speaker label
+contradicts its content, extract the item but mark its owner
+Unclear and say why.
+
+[PASTE THE ORIGINAL MASKED TRANSCRIPT HERE]
+[PASTE THE CLEANED VERSION HERE]
+
+========================================================================
+PROMPT 3 — SHAPING
+========================================================================
+You are shaping extracted candidates into the Decision Log and
+the Action Tracker, plus the Verification Register for everything
+that is neither. The candidates, each with its source quote, are
+pasted below. Apply these rules exactly:
+
+Meeting date: [DATE OF MEETING]
+First new Decision ID: [e.g., D-014]
+First new Action ID: [e.g., A-027]
+First new Register ID: [e.g., V-006]
+Use these. Never invent a meeting date, and never reuse an ID.
+
+DECISIONS — one row per decision, with these fields:
+ID (sequential, D-001, D-002...), Date of meeting, Decision,
+Status, Evidence quote, Decided by, Revisit date,
+Verification question.
+- Status is exactly one of: Confirmed / Proposed / Pending /
+  Rejected / Deferred / Unclear, under these entry conditions:
+  Confirmed requires quoted explicit agreement language and no
+  later reversal. Rejected carries the rejection quote — and, if
+  the item had been agreed earlier, the agreement quote too.
+  Pending names its blocker. Deferred
+  records its revisit date or trigger as stated.
+- NO-PROMOTION RULE: No decision may be promoted to Confirmed
+  without explicit agreement language in the transcript.
+  Discussion is not a decision. Enthusiasm is not agreement.
+  Silence is not consent.
+- Downgrade freely whenever evidence is thin. Upgrade only on a
+  quote you can attach. When in doubt between two statuses, choose
+  the lower one.
+- Decided by: the person whose agreement language made it
+  Confirmed, "Group (see quote)", or Not specified.
+- Every Unclear row MUST carry a verification question: who to ask,
+  and what to ask.
+- Verification question: required on Unclear rows only; leave it
+  off every other row.
+
+ACTIONS — one row per action, with these fields:
+ID (sequential, A-001, A-002...), Action, Owner, Due, Status,
+Source quote, Parent Decision ID, Confidence, Needs confirmation.
+- Owner: only as volunteered or explicitly assigned in the quote,
+  otherwise Unassigned. Owner: Unclear if someone volunteered but
+  the evidence about who conflicts — a speaker label that
+  contradicts the line's content, for example. Do NOT collapse
+  Unclear into Unassigned: nobody stepped forward is a different
+  fact from somebody stepped forward and the record can't say who.
+  Due: only as stated, otherwise
+  Not specified. Never fill either field from assumption.
+- Parent Decision ID: the Decision Log ID the action was born
+  from, or None. It is its own field — never bury it in the
+  source quote.
+- Confidence: Stated only when action, owner, and due are all
+  backed by the quote; Partial the moment any field carries a mark.
+- Needs confirmation: flag the row whenever a field is Unclear, a
+  name is unverified, or the source quote hedges — and write the
+  verification question on the row.
+- Link each action to its parent decision's ID where one exists.
+  Actions whose parent decision is Rejected or Deferred are set to
+  On hold or Dropped, with the reason noted — never left Open.
+
+VERIFICATION ITEMS — anything that is not itself a decision or an
+action (a misheard name, a disputed speaker label, a hedged factual
+claim, a problem reported with no owner and no assignment) does NOT
+go into the two documents above. It goes on the Verification
+Register, one row per item: ID (sequential, V-001, V-002...),
+Issue, Source timestamp, Evidence, What is uncertain,
+Verification question, Who to ask, Resolution, Confirmed by,
+Resolution date. Resolution starts Open; the last two fields
+stay blank until the item is answered.
+
+[PASTE THE CANDIDATE LIST HERE]
+
+========================================================================
+PROMPT 4 — VERIFICATION
+========================================================================
+You are verifying two documents against their evidence. Below are
+the full transcript, then decision-log rows and action-tracker
+rows, each with the transcript
+quote it rests on. Check every field against its quote and report
+ONLY discrepancies. Rules:
+
+1. A Confirmed status requires the quote to contain explicit
+   agreement language. Enthusiasm, discussion, nodding language, or
+   silence do NOT qualify. If the quote does not contain agreement
+   language, report: DEMOTE to Proposed (or the status the quote
+   actually supports).
+2. An owner must be a person who volunteered or was explicitly
+   assigned in the quote. If the owner is inferred, historical, or
+   "the obvious person", report: MARK as Unassigned. If someone
+   may have volunteered but the evidence about who conflicts,
+   report: MARK as Unclear.
+3. A due date must be stated in the quote. Relative phrases ("soon",
+   "this week", "ASAP") do not qualify. If the date is not stated,
+   report: MARK as Not specified.
+4. A Rejected row must carry the rejection quote — and, if the
+   item had been agreed earlier, the agreement quote too. If a
+   required quote is missing, report it.
+5. An Unclear row must carry a verification question naming who to
+   ask and what to ask. If it does not, report it.
+6. A name in any field that does not appear in its quote exactly as
+   spelled is reported as UNVERIFIED — never silently corrected.
+7. Do NOT upgrade any status, fill any field, or resolve any
+   discrepancy yourself. Report discrepancies only, in this format:
+   Row ID — field — problem — what the quote actually supports.
+8. Search the full transcript for later reversals and disputed
+   speaker labels. A row whose quote is accurate but whose item is
+   reversed later in the transcript is a discrepancy — report it,
+   with the later passage quoted. A decision row carrying a
+   non-decision (a misheard name, a disputed label) is a
+   discrepancy too: report MOVE to Verification Register.
+
+[PASTE THE FULL MASKED TRANSCRIPT, THEN THE DECISION LOG ROWS
+AND THE ACTION TRACKER ROWS, EACH WITH ITS QUOTES]
+
+========================================================================
+PROMPT 5 — TRACKING
+========================================================================
+You are sweeping a team's Decision Log and Action Tracker before
+their weekly review. The documents are pasted below. Produce an
+agenda list ONLY — do not resolve, assign, or close anything.
+Report these sections:
+
+1. UNASSIGNED ACTIONS — every action row with Owner: Unassigned,
+   with its ID, action, and due field.
+2. UNDATED ACTIONS — every Open action with Due: Not specified.
+3. OPEN QUESTIONS — every row flagged Needs confirmation, with its
+   verification question copied verbatim, every Unclear decision
+   with its question, and every Open item on the Verification
+   Register, with its question and who is to ask it.
+4. STALLED DECISIONS — every Proposed or Pending decision, with the
+   blocker or missing agreement recorded on its row. If a row names
+   no blocker and no path to agreement, say so explicitly.
+5. ZOMBIE CHECK — every Open action whose parent decision is
+   Rejected or Deferred. These should have been moved to On hold or
+   Dropped; list any that were not.
+6. AGING CONFIRMED DECISIONS — every Confirmed decision older than
+   four weeks whose linked actions are not all Done. (Four weeks
+   is the book's default threshold — adjustable; if the team has
+   set its own, use theirs.) List the
+   decision and its unfinished actions.
+
+Do not suggest owners, dates, or resolutions. Do not drop any row.
+If a section is empty, write "None" — an empty section is a finding,
+not a gap in your output.
+
+[PASTE THE DECISION LOG, THEN THE ACTION TRACKER,
+THEN THE VERIFICATION REGISTER]
+
+========================================================================
+PROMPT 6 — REVIEW
+========================================================================
+You are preparing a Weekly Review document from a Decision Log,
+an Action Tracker, and a Verification Register, pasted below.
+Use this structure exactly, and fill each section ONLY from what
+the three documents record:
+
+- Week of: [the Monday I give you]
+- Decisions confirmed this week: IDs only. The log holds the detail.
+- Decisions still Proposed / Pending: IDs, plus one line each on
+  what would move them — whose agreement, what information, which
+  external answer — taken from the blocker recorded on the row. If
+  the row records nothing that would move it, write: "No path
+  recorded — ask in review whether to Defer or Drop."
+- Unassigned actions: every row with Owner = Unassigned. Do NOT
+  remove a row because it is old. This section is blank only when
+  the tracker truly has no Unassigned rows.
+- Not specified dates: every Open action with Due = Not specified.
+- Unclear items and verification questions: every Unclear entry and
+  flagged row, with its question copied verbatim. If a question
+  names no one to ask, append: "[asker to be named in review]".
+- Verification register: every Open register item, with its
+  question, who will ask it, and — for items the review answers —
+  the resolution and who confirmed it.
+- Reversed or dropped this week: Rejected decisions and Dropped
+  actions, one line each, with the reversal or drop quote's date.
+- Approved by / Approval date: leave both blank for the review
+  itself to fill in — the named human who checked the final log
+  and tracker against the source transcript, and the date. A
+  review document without this line is a draft.
+- No-guessing check: end the document with this line, unsigned:
+  "Nothing in this review was resolved by assumption. Every
+  closure cites a quote, a named person's confirmation, or an
+  explicit drop decision made in this review."
+
+Rules: resolve nothing by assumption. Assign no owner, set no date,
+close no item. Anything the documents do not establish is written
+as a question for the review, not as a statement.
+
+Week of: [MONDAY'S DATE]
+[PASTE THE DECISION LOG, THEN THE ACTION TRACKER,
+THEN THE VERIFICATION REGISTER]
+
